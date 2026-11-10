@@ -14,14 +14,7 @@
     }
   },
   "main": "src/index.ts",
-  "peerDependencies": {
-    "vite": "catalog:"
-  },
   "dependencies": {
     "unplugin-auto-import": "^21.0.0"
-  },
-  "devDependencies": {
-    "typescript": "catalog:",
-    "vite": "catalog:"
   }
 }
