@@ -8,7 +8,7 @@ import {
   ApiProperty,
   ApiTags,
   ApiOkResponse,
-  getSchemaPath
+  getSchemaPath,
 } from '@nestjs/swagger'
 import { IsString } from 'class-validator'
 import Config from './config'
@@ -27,19 +27,19 @@ class OssController {
   @Get()
   @ApiOkResponse({
     schema: {
-      allOf: [{ $ref: getSchemaPath(OssDto) }]
-    }
+      allOf: [{ $ref: getSchemaPath(OssDto) }],
+    },
   })
   async getOss(): Promise<OssDto> {
     return {
-      name: 'xx'
+      name: 'xx',
     }
   }
 }
 
 @Module({
   imports: [ConfigModule.forRoot({ load: [Config] })],
-  controllers: [OssController]
+  controllers: [OssController],
 })
 class AppModule {}
 
@@ -61,8 +61,8 @@ try {
         .setDescription('The Fp API description')
         .setVersion('1.0')
         .addTag('oss')
-        .build()
-    )
+        .build(),
+    ),
   )
 
   await app.listen(port)

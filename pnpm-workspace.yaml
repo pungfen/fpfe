@@ -6,3 +6,4 @@ packages:
 allowBuilds:
   '@scarf/scarf': true
   esbuild: true
+  simple-git-hooks: true

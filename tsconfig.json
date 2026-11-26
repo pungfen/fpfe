@@ -1,4 +1,4 @@
 {
-  "references": [{ "path": "./apps/translation-chrome" }],
+  "references": [{ "path": "./apps/translation-chrome" }, { "path": "./packages/framework" }],
   "files": []
 }

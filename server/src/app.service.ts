@@ -6,7 +6,7 @@ export class AppService {
     const jsonString = JSON.stringify({ name: 'x' })
 
     return {
-      jsonString
+      jsonString,
     }
   }
 }

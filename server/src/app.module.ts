@@ -8,7 +8,7 @@ import { AppController } from './app.controller'
 @Module({
   controllers: [AppController],
   imports: [],
-  providers: [AppService]
+  providers: [AppService],
 })
 export class AppModule {
   onApplicationBootstrap() {

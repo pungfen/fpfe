@@ -4,6 +4,6 @@ export default () => ({
   oss: {
     accessKeyId: process.env.OSS_ACCESSKEYID,
     accessKeySecret: process.env.OSS_ACCESSKEYSECRET,
-    ossStsRoleArn: ''
-  }
+    ossStsRoleArn: '',
+  },
 })

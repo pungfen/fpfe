@@ -5,6 +5,6 @@ import { OssController } from '@/controllers/oss.controller'
 
 @Module({
   controllers: [OssController],
-  providers: [OssService]
+  providers: [OssService],
 })
 export class OssModule {}
