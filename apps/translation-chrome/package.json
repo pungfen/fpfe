@@ -1,0 +1,15 @@
+{
+  "name": "@fp/translation-chrome",
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "dev": "wxt",
+    "build": "wxt build",
+    "zip": "wxt zip",
+    "postinstall": "wxt prepare"
+  },
+  "devDependencies": {
+    "vite": "^8.3.8",
+    "wxt": "^0.21.5"
+  }
+}

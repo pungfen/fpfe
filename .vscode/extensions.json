@@ -1,7 +1,5 @@
 {
   "recommendations": [
-    "ms-vscode.extension-test-runner",
-    "oxc.oxc-vscode",
-    "vue.volar"
+    "oxc.oxc-vscode"
   ]
 }

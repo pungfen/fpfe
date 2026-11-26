@@ -10,7 +10,6 @@ import {
   ApiOkResponse,
   getSchemaPath
 } from '@nestjs/swagger'
-// import { createClient } from '@fpfe/ali-oss/node'
 import { IsString } from 'class-validator'
 import Config from './config'
 

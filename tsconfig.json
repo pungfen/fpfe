@@ -1,8 +1,4 @@
 {
-  "references": [
-    { "path": "./tsconfig.node.json" },
-    { "path": "./packages/packer" },
-    { "path": "./packages/vue" }
-  ],
+  "references": [{ "path": "./apps/translation-chrome" }],
   "files": []
 }

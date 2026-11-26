@@ -1,6 +1,8 @@
 packages:
+  - apps/*
   - packages/*
   - server
 
 allowBuilds:
+  '@scarf/scarf': true
   esbuild: true

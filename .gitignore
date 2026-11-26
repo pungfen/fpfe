@@ -9,12 +9,15 @@ lerna-debug.log*
 
 node_modules
 dist
-dist-ssr
-*.local
+.output
+.wxt
 
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
+!.vscode/mcp.json
+!.vscode/settings.json
+!.vscode/launch.json
 .idea
 .DS_Store
 *.suo
@@ -27,3 +30,6 @@ dist-ssr
 
 # AI agent worktrees
 .claude/worktrees/
+
+
+reference/
