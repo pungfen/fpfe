@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test, vi } from 'vitest'
 
-import { createStore } from '../src/reactive'
+import { createStore, createObserver } from '../src/reactive'
 
 afterEach(() => {
   vi.restoreAllMocks()
@@ -68,15 +68,15 @@ describe('createStore', () => {
       const store = createStore({ a: 1 })
       let value = 0
 
-      // createObserver(() => {
-      //   value = store.a()
-      // })
+      createObserver(() => {
+        value = store.a()
+      })
 
-      expect(value).toBe(0)
+      expect(value).toBe(1)
 
       store({ a: 100 })
 
-      expect(value).toBe(0)
+      expect(value).toBe(100)
     })
   })
 })

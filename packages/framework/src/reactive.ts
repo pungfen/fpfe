@@ -9,6 +9,7 @@ const CHILDREN = Symbol('CHILDREN')
 const OBSERVERS = Symbol('OBSERVERS')
 
 const StoreNodeRegistry = new WeakSet()
+const ObserverRegistry = new WeakSet()
 const ComputedRegistry = new WeakSet()
 
 const DEFAULT_EQUALS: EqualityFn<unknown> = Object.is
@@ -20,6 +21,12 @@ type Children<V> = V extends object ? { [K in keyof V]-?: StoreNode<V[K]> } : ob
 export type Getter<V> = () => V
 
 export type Setter<V> = (value: ((value: V) => V) | V) => void
+
+export interface Scope {}
+
+export interface Observer {
+  callback: VoidFunction
+}
 
 export type ComputedGetter<P, N extends P = P> = (prev: P) => N
 
@@ -58,6 +65,7 @@ const handler: ProxyHandler<StoreNodeRaw<unknown>> = {
   apply(target, _thisArg, args) {
     const self = target[SELF]
     if (args.length === 0) {
+      track(self)
       return self[VALUE]
     } else {
       const root = target[ROOT]
@@ -127,6 +135,9 @@ function createStoreInternal(
   return proxy
 }
 
+let ActiveScope: null | Scope = null
+let TrackingObserver: null | Observer = null
+
 export function createComputed<V>() {
   let computing = false
 
@@ -141,7 +152,17 @@ export function createComputed<V>() {
   return computed
 }
 
-export function createScope() {}
+export function createObserver(callback: VoidFunction): Observer {
+  const observer = Object.assign(createScope(), { callback }) as Observer
+  ObserverRegistry.add(observer as unknown as object)
+  return observer
+}
+
+export function createScope() {
+  const scope = {}
+
+  return scope
+}
 
 export function runWithScope() {}
 
@@ -149,4 +170,9 @@ export function dispose() {}
 
 export function isStoreNode(value: unknown): value is StoreNode<unknown> {
   return value instanceof Function && StoreNodeRegistry.has(value as object)
+}
+
+export function track(signal: Signal<unknown>): void {
+  if (TrackingObserver) {
+  }
 }

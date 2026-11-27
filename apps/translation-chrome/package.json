@@ -1,5 +1,5 @@
 {
-  "name": "@fp/translation-chrome",
+  "name": "@app/translation-chrome",
   "version": "0.0.1",
   "type": "module",
   "scripts": {
