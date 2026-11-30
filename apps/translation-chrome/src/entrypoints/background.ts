@@ -1,13 +1,22 @@
+import { browser } from 'wxt/browser'
+
+interface BrowserWithSidebar {
+  sidebarAction?: {
+    toggle(): Promise<void>
+  }
+}
+
 export default defineBackground(() => {
   console.log('Hello background!', { id: browser.runtime.id })
 
-  console.log(browser.runtime.id)
-
-  console.log('WXT MODE:', {
-    MODE: import.meta.env.MODE,
-    DEV: import.meta.env.DEV,
-    PROD: import.meta.env.PROD,
-  })
+  if (browser.sidePanel) {
+    browser.sidePanel.setPanelBehavior({ openPanelOnActionClick: true })
+  } else {
+    const { sidebarAction } = browser as typeof browser & BrowserWithSidebar
+    if (sidebarAction) {
+      browser.browserAction.onClicked.addListener(() => sidebarAction.toggle())
+    }
+  }
 
   return {
     type: 'module',

@@ -1,8 +1,13 @@
 import { createSignal } from 'solid-js'
-import './style.css'
+import { render } from '@solidjs/web'
 
-export function App() {
+import './style.css'
+import { XButton } from '@/components/XButton'
+
+function App() {
   const [count, setCount] = createSignal(0)
   const increment = () => setCount((count) => count + 1)
-  return <button onClick={increment}>Count: {count()}</button>
+  return <XButton onClick={increment}>Count: {count()}</XButton>
 }
+
+render(App, document.getElementById('app')!)

@@ -7,6 +7,11 @@ const name = 'fpfp'
 
 export default defineConfig({
   srcDir: 'src',
+  imports: {
+    dirsScanOptions: {
+      filePatterns: ['*.{ts,js,mjs,cjs,mts,cts,jsx,tsx}'],
+    },
+  },
   manifest: () => {
     return {
       name,
@@ -15,7 +20,11 @@ export default defineConfig({
   },
   vite() {
     return {
-      plugins: [Solid(), Tailwindcss()],
+      plugins: [Solid({ extensions: ['.tsx'] }), Tailwindcss()],
+      build: {
+        target: 'esnext',
+        minify: false,
+      },
     }
   },
 })
