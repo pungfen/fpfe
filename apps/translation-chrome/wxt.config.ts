@@ -1,7 +1,8 @@
 import { defineConfig } from 'wxt'
 
-import Solid from '@solidjs/vite-plugin'
+import VueJsx from 'vue-jsx/vite'
 import Tailwindcss from '@tailwindcss/vite'
+import VueRouter from 'vue-router/vite'
 
 const name = 'fpfp'
 
@@ -9,7 +10,7 @@ export default defineConfig({
   srcDir: 'src',
   imports: {
     dirsScanOptions: {
-      filePatterns: ['*.{ts,js,mjs,cjs,mts,cts,jsx,tsx}'],
+      filePatterns: ['*.{ts,tsx}'],
     },
   },
   manifest: () => {
@@ -20,7 +21,7 @@ export default defineConfig({
   },
   vite() {
     return {
-      plugins: [Solid({ extensions: ['.tsx'] }), Tailwindcss()],
+      plugins: [VueJsx({ vapor: true }), VueRouter({}), Tailwindcss()],
       build: {
         target: 'esnext',
         minify: false,

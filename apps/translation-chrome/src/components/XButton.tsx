@@ -1,22 +1,31 @@
-import { mergeProps } from '@solidjs/web'
-import type { ParentProps } from 'solid-js'
+import type { EmitFn } from 'vue'
+import type { JSX } from 'vue-jsx'
 
-export interface XButtonProps extends ParentProps {
+export interface XButtonProps {
   disabled?: boolean
   onClick?: () => void
 }
 
-export function XButton(props: XButtonProps) {
-  const _props = mergeProps({ disabled: false }, props)
-
+export function XButton(
+  props: XButtonProps,
+  {
+    emit,
+    slots,
+  }: {
+    emit: EmitFn<{ click: [] }>
+    slots: {
+      default?: () => JSX.Element
+    }
+  },
+) {
   return (
     <button
-      disabled={_props.disabled}
+      disabled={props.disabled}
       type="button"
-      onClick={() => _props.onClick?.()}
+      onClick={() => emit('click')}
       class="text-2xl text-blue-400"
     >
-      {_props.children}
+      {slots.default?.()}
     </button>
   )
 }
