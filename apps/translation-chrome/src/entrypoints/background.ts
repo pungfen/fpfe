@@ -8,4 +8,8 @@ export default defineBackground(() => {
     DEV: import.meta.env.DEV,
     PROD: import.meta.env.PROD,
   })
+
+  return {
+    type: 'module',
+  }
 })
