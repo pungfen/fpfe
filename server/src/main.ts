@@ -1,71 +1,27 @@
 import { NestFactory } from '@nestjs/core'
-import { Module, Controller, Get } from '@nestjs/common'
-import { ConfigModule, ConfigService } from '@nestjs/config'
-import type { NestExpressApplication } from '@nestjs/platform-express'
-import {
-  SwaggerModule,
-  DocumentBuilder,
-  ApiProperty,
-  ApiTags,
-  ApiOkResponse,
-  getSchemaPath,
-} from '@nestjs/swagger'
-import { IsString } from 'class-validator'
-import Config from './config'
+import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger'
+import { type NestExpressApplication } from '@nestjs/platform-express'
 
-class OssDto {
-  @ApiProperty({ name: '名称' })
-  @IsString()
-  name?: string
-}
+import { AppModule } from '@/app.module'
 
-@ApiTags('oss')
-@Controller('oss')
-class OssController {
-  constructor(private configService: ConfigService) {}
-
-  @Get()
-  @ApiOkResponse({
-    schema: {
-      allOf: [{ $ref: getSchemaPath(OssDto) }],
-    },
-  })
-  async getOss(): Promise<OssDto> {
-    return {
-      name: 'xx',
-    }
-  }
-}
-
-@Module({
-  imports: [ConfigModule.forRoot({ load: [Config] })],
-  controllers: [OssController],
-})
-class AppModule {}
-
-try {
+async function run() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule)
 
-  const configService = app.get(ConfigService)
+  const config = new DocumentBuilder()
+    .setTitle('API Server')
+    .setDescription('The API description')
+    .setVersion('1.0')
+    .addTag('user', '用户信息')
+    .build()
 
-  const prefix = configService.get('prefix', 'api')
-  const port = configService.get('port', 3000)
+  const document = () => SwaggerModule.createDocument(app, config)
+  SwaggerModule.setup('api', app, document)
 
-  app.setGlobalPrefix(prefix)
+  app.enableShutdownHooks()
+  app.setGlobalPrefix('api')
 
-  SwaggerModule.setup(prefix, app, () =>
-    SwaggerModule.createDocument(
-      app,
-      new DocumentBuilder()
-        .setTitle('Fp API Server')
-        .setDescription('The Fp API description')
-        .setVersion('1.0')
-        .addTag('oss')
-        .build(),
-    ),
-  )
-
-  await app.listen(port)
-} catch (e) {
-  console.error(e)
+  await app.listen(3000)
+  console.log(`Application is running on: ${await app.getUrl()}`)
 }
+
+run()

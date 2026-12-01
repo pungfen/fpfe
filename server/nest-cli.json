@@ -1,5 +1,15 @@
 {
   "$schema": "https://json.schemastore.org/nest-cli",
   "language": "ts",
-  "entryFile": "main"
+  "entryFile": "main",
+  "compilerOptions": {
+    "plugins": [
+      {
+        "name": "@nestjs/swagger",
+        "options": {
+          "introspectComments": true
+        }
+      }
+    ]
+  }
 }
