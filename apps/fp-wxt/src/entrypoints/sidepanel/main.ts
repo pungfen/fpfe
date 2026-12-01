@@ -1,12 +1,9 @@
 import { createVaporApp } from 'vue'
-import { createRouter, createWebHashHistory } from 'vue-router'
-import { RouterLink, RouterView } from 'vue-router/experimental/vapor'
 
 import './style.css'
 import App from './app'
 
 const router = createRouter({
-  history: createWebHashHistory(),
   routes: [
     {
       path: '/',
@@ -25,8 +22,5 @@ const router = createRouter({
 
 const app = createVaporApp(App)
 app.use(router)
-app.component('RouterLink', RouterLink)
-app.component('RouterView', RouterView)
 
-await router.isReady()
 app.mount('#app')

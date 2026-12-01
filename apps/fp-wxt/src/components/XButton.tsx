@@ -22,8 +22,11 @@ export function XButton(
     <button
       disabled={props.disabled}
       type="button"
-      onClick={() => emit('click')}
-      class="text-2xl text-blue-400"
+      onClick={() => {
+        console.log('xx')
+        emit('click')
+      }}
+      class="text-2xl text-blue-400 cursor-pointer"
     >
       {slots.default?.()}
     </button>
