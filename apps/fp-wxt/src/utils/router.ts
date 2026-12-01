@@ -1,5 +1,4 @@
 import { type InjectionKey, type App, shallowRef, type ShallowRef, inject } from 'vue'
-
 import { type JSX } from 'vue-jsx'
 
 export interface Router {
